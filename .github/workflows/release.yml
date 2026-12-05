@@ -49,16 +49,27 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Resolve diff URL
-        id: diff
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build release body
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          PREVIOUS_TAG=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
-          if [ -n "$PREVIOUS_TAG" ]; then
-            URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${PREVIOUS_TAG}...${GITHUB_REF_NAME}"
-          else
-            URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commits/${GITHUB_REF_NAME}"
-          fi
-          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          VERSION="${GITHUB_REF_NAME#v}"
+          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$VERSION")"
+          [ -n "$notes" ] || { echo "no notes for $VERSION" >&2; exit 1; }
+          # latest-release: skips prereleases/drafts, wrong for backport releases
+          previous="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          {
+            printf '%s\n' "$notes"
+            if [ -n "$previous" ] && [ "$previous" != "$GITHUB_REF_NAME" ]; then
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$GITHUB_REF_NAME"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
 
       - name: Download all artifacts
         uses: actions/download-artifact@v4
@@ -74,5 +85,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          body: ${{ steps.diff.outputs.url }}
-          generate_release_notes: false
+          body_path: ${{ runner.temp }}/release-notes.md
