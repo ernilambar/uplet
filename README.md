@@ -2,6 +2,11 @@
 
 CLI tool to check that a URL is up and the page really exists.
 
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/uplet?style=flat&logo=github&label=release&color=007ec6)](https://github.com/ernilambar/uplet/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/ernilambar/uplet/ci.yml?branch=main&style=flat&logo=github&label=CI)](https://github.com/ernilambar/uplet/actions/workflows/ci.yml)
+[![macOS 15 or later, Apple Silicon](https://img.shields.io/badge/macOS%2015%2B-Apple%20Silicon-007ec6?style=flat&logo=apple)](#requirements)
+[![License](https://img.shields.io/github/license/ernilambar/uplet?style=flat&label=License&color=007ec6)](LICENSE)
+
 ## Features
 
 - **Catches fake "page found" responses.** Some sites return success for
