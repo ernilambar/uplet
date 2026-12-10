@@ -103,7 +103,7 @@ jobs:
         run: sha256sum uplet-* > SHA256SUMS
 
       - name: Attach binaries to GitHub Release
-        uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631 # v2.2.2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: dist/*
           body_path: ${{ runner.temp }}/release-notes.md
