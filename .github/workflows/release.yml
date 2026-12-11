@@ -80,7 +80,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$VERSION")"
+          notes="$(npx --yes @nilambar/flatlog@3.0.0 get-release-notes "$VERSION")"
           [ -n "$notes" ] || { echo "no notes for $VERSION" >&2; exit 1; }
           # latest-release: skips prereleases/drafts, wrong for backport releases
           previous="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
