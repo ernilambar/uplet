@@ -21,12 +21,34 @@ open an [issue](https://github.com/ernilambar/uplet/issues).
 - **Exit codes are a contract.** `0 OK / 1 WARNING / 2 CRITICAL / 3 UNKNOWN`
   — downstream alerting depends on this mapping.
 
+## API contract
+
+`/v1/check` responses only gain fields; breaking changes ship as
+`/v2/check`. `reason_code` is the stable field to match on; `reason` is
+free text for humans. Possible `reason_code` values: `ok`, `not_found`,
+`redirect_not_found`, `client_error`, `server_error`, `network_error`,
+`dns_error`, `timeout`, `invalid_format`, `blocked_target`, `too_large`,
+`tls_error`, `too_many_redirects`.
+
+Server-level error responses (not from the checker itself):
+
+| Status | Body                                 | Cause                            |
+| ------ | ------------------------------------ | -------------------------------- |
+| 400    | `{"error":"missing_url"}`            | malformed JSON or missing `url`  |
+| 403    | `{"error":"forbidden_host"}`         | `Host` header isn't `127.0.0.1`  |
+| 405    | `{"error":"method_not_allowed"}`     | non-POST request                 |
+| 415    | `{"error":"unsupported_media_type"}` | missing/wrong `Content-Type`     |
+| 429    | `{"error":"too_many_requests"}`      | concurrency cap exceeded         |
+
 ## Development
 
 Requires Go 1.27.3. Standard library only — no dependencies to install.
 
 ```sh
-go build -o build/uplet ./cmd/uplet
+git clone https://github.com/ernilambar/uplet
+cd uplet
+go build -o build/uplet ./cmd/uplet   # -> build/uplet
+go install ./cmd/uplet
 go run ./cmd/uplet check https://example.com
 ```
 
