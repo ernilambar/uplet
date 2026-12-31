@@ -83,7 +83,7 @@ block (create it at the top if missing). Each bullet starts with `Added:`,
 `Changed:`, or `Fixed:`, grouped in that order. Validate with:
 
 ```sh
-npx @nilambar/flatlog validate
+npx @nilambar/flatlog@3.3.0 validate
 ```
 
 ## Release
