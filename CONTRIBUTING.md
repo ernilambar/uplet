@@ -32,13 +32,13 @@ free text for humans. Possible `reason_code` values: `ok`, `not_found`,
 
 Server-level error responses (not from the checker itself):
 
-| Status | Body                                 | Cause                            |
-| ------ | ------------------------------------ | -------------------------------- |
-| 400    | `{"error":"missing_url"}`            | malformed JSON or missing `url`  |
-| 403    | `{"error":"forbidden_host"}`         | `Host` header isn't `127.0.0.1`  |
-| 405    | `{"error":"method_not_allowed"}`     | non-POST request                 |
-| 415    | `{"error":"unsupported_media_type"}` | missing/wrong `Content-Type`     |
-| 429    | `{"error":"too_many_requests"}`      | concurrency cap exceeded         |
+| Status | Body                                 | Cause                           |
+| ------ | ------------------------------------ | ------------------------------- |
+| 400    | `{"error":"missing_url"}`            | malformed JSON or missing `url` |
+| 403    | `{"error":"forbidden_host"}`         | `Host` header isn't `127.0.0.1` |
+| 405    | `{"error":"method_not_allowed"}`     | non-POST request                |
+| 415    | `{"error":"unsupported_media_type"}` | missing/wrong `Content-Type`    |
+| 429    | `{"error":"too_many_requests"}`      | concurrency cap exceeded        |
 
 ## Development
 
@@ -83,7 +83,7 @@ block (create it at the top if missing). Each bullet starts with `Added:`,
 `Changed:`, or `Fixed:`, grouped in that order. Validate with:
 
 ```sh
-npx @nilambar/flatlog@3.3.0 validate
+npx @nilambar/flatlog@3.4.0 validate
 ```
 
 ## Release

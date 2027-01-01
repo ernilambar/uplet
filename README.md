@@ -62,11 +62,11 @@ OK  https://example.com
 Exit codes (standard monitoring-plugin convention):
 
 | Code | Meaning  | When                                             |
-| ---- | -------- | ------------------------------------------------- |
-| 0    | OK       | site up, page exists                              |
-| 1    | WARNING  | site up, page missing (404, soft-404, other 4xx)  |
-| 2    | CRITICAL | definitively down / unregistered / blocked        |
-| 3    | UNKNOWN  | bad URL format, or indeterminate (timeout)        |
+| ---- | -------- | ------------------------------------------------ |
+| 0    | OK       | site up, page exists                             |
+| 1    | WARNING  | site up, page missing (404, soft-404, other 4xx) |
+| 2    | CRITICAL | definitively down / unregistered / blocked       |
+| 3    | UNKNOWN  | bad URL format, or indeterminate (timeout)       |
 
 ### `uplet serve`
 

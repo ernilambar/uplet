@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.1 - 2026-11-22
+
 - Added: `too_many_redirects` reason code
 - Added: `SHA256SUMS` file with release binaries
 - Fixed: Soft-404 detection missing streamed pages, pages over 64KB, and redirects from short paths like `/about`
@@ -10,4 +11,5 @@
 - Fixed: False alerts from cross-host redirects, WAF-blocked default `User-Agent`, and unreachable first DNS address
 
 ## 1.0.0 - 2026-08-03
+
 - Initial release
